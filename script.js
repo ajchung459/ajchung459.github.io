@@ -1,298 +1,512 @@
-const header = document.querySelector('[data-header]');
-const menuButton = document.querySelector('[data-menu-button]');
-const navLinks = document.querySelector('[data-nav-links]');
-const year = document.querySelector('[data-year]');
+const header =
+  document.querySelector('[data-header]');
+
+const menuButton =
+  document.querySelector('[data-menu-button]');
+
+const navLinks =
+  document.querySelector('[data-nav-links]');
+
+const year =
+  document.querySelector('[data-year]');
 
 
-/* --------------------------------
+/* =========================================================
    FOOTER YEAR
--------------------------------- */
+========================================================= */
 
 if (year) {
-  year.textContent = new Date().getFullYear();
+  year.textContent =
+    new Date().getFullYear();
 }
 
 
-/* --------------------------------
+/* =========================================================
    HEADER
--------------------------------- */
+========================================================= */
 
 function updateHeader() {
-  header?.classList.toggle('scrolled', window.scrollY > 12);
+
+  header?.classList.toggle(
+    'scrolled',
+    window.scrollY > 12
+  );
+
 }
 
 updateHeader();
 
-window.addEventListener('scroll', updateHeader, {
-  passive: true
-});
+
+window.addEventListener(
+  'scroll',
+  updateHeader,
+  {
+    passive: true
+  }
+);
 
 
-/* --------------------------------
+/* =========================================================
    MOBILE NAVIGATION
--------------------------------- */
+========================================================= */
 
-menuButton?.addEventListener('click', () => {
-  const isOpen = navLinks?.classList.toggle('open');
+menuButton?.addEventListener(
+  'click',
+  () => {
 
-  menuButton.setAttribute(
-    'aria-expanded',
-    String(Boolean(isOpen))
-  );
-});
+    const isOpen =
+      navLinks?.classList.toggle(
+        'open'
+      );
 
 
-navLinks?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-
-    menuButton?.setAttribute(
+    menuButton.setAttribute(
       'aria-expanded',
-      'false'
+      String(Boolean(isOpen))
     );
+
+  }
+);
+
+
+navLinks
+  ?.querySelectorAll('a')
+  .forEach((link) => {
+
+    link.addEventListener(
+      'click',
+      () => {
+
+        navLinks.classList.remove(
+          'open'
+        );
+
+
+        menuButton?.setAttribute(
+          'aria-expanded',
+          'false'
+        );
+
+      }
+    );
+
   });
-});
 
 
-/* --------------------------------
+/* =========================================================
+   SCROLL REVEALS
+========================================================= */
+
+const revealItems =
+  document.querySelectorAll(
+    '.reveal'
+  );
+
+
+if (
+  'IntersectionObserver' in window
+) {
+
+  const revealObserver =
+    new IntersectionObserver(
+      (entries, observer) => {
+
+        entries.forEach(
+          (entry) => {
+
+            if (!entry.isIntersecting) {
+              return;
+            }
+
+
+            entry.target
+              .classList
+              .add('visible');
+
+
+            observer.unobserve(
+              entry.target
+            );
+
+          }
+        );
+
+      },
+      {
+        threshold: 0.1,
+        rootMargin:
+          '0px 0px -40px 0px'
+      }
+    );
+
+
+  revealItems.forEach(
+    (item) => {
+
+      revealObserver.observe(item);
+
+    }
+  );
+
+} else {
+
+  revealItems.forEach(
+    (item) => {
+
+      item.classList.add(
+        'visible'
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
    CREATIVE COLLECTION DATA
--------------------------------- */
+========================================================= */
 
 const collections = {
 
   editorial: {
-    title: 'Brochures + Editorial Design',
+
+    title:
+      'Brochures + Editorial Design',
 
     description:
       'Publication layouts focused on hierarchy, pacing, typography, and clear visual communication.',
 
     items: [
+
       {
         type: 'image',
 
-        src: 'assets/images/brochure_1.png',
+        src:
+          'assets/images/brochure_1.png',
 
-        alt: 'Brochure design spread one',
+        alt:
+          'Brochure design spread one',
 
-        caption: 'Brochure Design · 01'
+        caption:
+          'Brochure Design · 01'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/brochure_2.png',
+        src:
+          'assets/images/brochure_2.png',
 
-        alt: 'Brochure design spread two',
+        alt:
+          'Brochure design spread two',
 
-        caption: 'Brochure Design · 02'
+        caption:
+          'Brochure Design · 02'
       }
+
     ]
+
   },
 
 
   game: {
-    title: 'Character Design + Animation',
+
+    title:
+      'Character Design + Animation',
 
     description:
       'Character exploration and animation created for collaborative work with Minerva Game Studio.',
 
     items: [
+
       {
         type: 'image',
 
-        src: 'assets/images/liz_1_gif.avif',
+        src:
+          'assets/images/liz_1_gif.avif',
 
-        alt: 'Character design and concept artwork',
+        alt:
+          'Character design and concept artwork',
 
-        caption: 'Character Design'
+        caption:
+          'Character Design'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/mummy_walk.gif',
+        src:
+          'assets/images/mummy_walk.gif',
 
-        alt: 'Animated mummy walk cycle',
+        alt:
+          'Animated mummy walk cycle',
 
-        caption: 'Mummy Walk Cycle'
+        caption:
+          'Mummy Walk Cycle'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/liz_2_gif.avif',
+        src:
+          'assets/images/liz_2_gif.avif',
 
-        alt: 'Still image from a character animation',
+        alt:
+          'Still image from a character animation',
 
-        caption: 'Character Animation Still'
+        caption:
+          'Character Animation Still'
       }
+
     ]
+
   },
 
 
   environments: {
-    title: '3D Environments',
+
+    title:
+      '3D Environments',
 
     description:
       'Environment modeling and worldbuilding across Rhinoceros 3D, Maya, and real-time graphics.',
 
     items: [
+
       {
         type: 'image',
 
-        src: 'assets/images/rhino_env.avif',
+        src:
+          'assets/images/rhino_env.avif',
 
-        alt: '3D environment modeled in Rhinoceros 3D',
+        alt:
+          '3D environment modeled in Rhinoceros 3D',
 
-        caption: 'Rhinoceros 3D Environment'
+        caption:
+          'Rhinoceros 3D Environment'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/rhino_robot.avif',
+        src:
+          'assets/images/rhino_robot.avif',
 
-        alt: 'Second 3D environment project',
+        alt:
+          'Second 3D environment project',
 
-        caption: '3D Environment · 02'
+        caption:
+          '3D Environment · 02'
       }
+
     ]
+
   },
 
 
   animation: {
-    title: '3D Animation',
+
+    title:
+      '3D Animation',
 
     description:
       'A 3D safety animation created in 2023, with attention to staging, movement, timing, and clear visual communication.',
 
     items: [
+
       {
         type: 'video',
 
-        src: 'assets/images/Safety Anim 2023.mp4',
+        src:
+          'assets/images/Safety Anim 2023.mp4',
 
-        caption: 'Safety Animation · 2023'
+        caption:
+          'Safety Animation · 2023'
       }
+
     ]
+
   },
 
 
   compositing: {
-    title: 'Image Compositing',
+
+    title:
+      'Image Compositing',
 
     description:
       'Photoshop compositions exploring atmosphere, scale, color, and visual storytelling.',
 
     items: [
+
       {
         type: 'image',
 
-        src: 'assets/images/nature_collage_1.avif',
+        src:
+          'assets/images/nature_collage_1.avif',
 
-        alt: 'Nature collage and image compositing study one',
+        alt:
+          'Nature collage and image compositing study one',
 
-        caption: 'Nature Collage · 01'
+        caption:
+          'Nature Collage · 01'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/nature_collage_2.avif',
+        src:
+          'assets/images/nature_collage_2.avif',
 
-        alt: 'Nature collage and image compositing study two',
+        alt:
+          'Nature collage and image compositing study two',
 
-        caption: 'Nature Collage · 02'
+        caption:
+          'Nature Collage · 02'
       },
 
+
       {
         type: 'image',
 
-        src: 'assets/images/ps_hat.avif',
+        src:
+          'assets/images/ps_hat.avif',
 
-        alt: 'Photoshop image compositing study',
+        alt:
+          'Photoshop image compositing study',
 
-        caption: 'Photoshop Compositing Study'
+        caption:
+          'Photoshop Compositing Study'
       }
+
     ]
+
   }
 
 };
 
 
-/* --------------------------------
+/* =========================================================
    GALLERY ELEMENTS
--------------------------------- */
+========================================================= */
 
 const galleryDialog =
-  document.querySelector('[data-gallery-dialog]');
+  document.querySelector(
+    '[data-gallery-dialog]'
+  );
+
 
 const galleryTitle =
-  document.querySelector('[data-gallery-title]');
+  document.querySelector(
+    '[data-gallery-title]'
+  );
+
 
 const galleryDescription =
-  document.querySelector('[data-gallery-description]');
+  document.querySelector(
+    '[data-gallery-description]'
+  );
+
 
 const galleryImage =
-  document.querySelector('[data-gallery-image]');
+  document.querySelector(
+    '[data-gallery-image]'
+  );
+
 
 const galleryVideo =
-  document.querySelector('[data-gallery-video]');
+  document.querySelector(
+    '[data-gallery-video]'
+  );
+
 
 const galleryCaption =
-  document.querySelector('[data-gallery-caption]');
+  document.querySelector(
+    '[data-gallery-caption]'
+  );
+
 
 const galleryCounter =
-  document.querySelector('[data-gallery-counter]');
+  document.querySelector(
+    '[data-gallery-counter]'
+  );
+
 
 const galleryThumbnails =
-  document.querySelector('[data-gallery-thumbnails]');
+  document.querySelector(
+    '[data-gallery-thumbnails]'
+  );
+
 
 const galleryClose =
-  document.querySelector('[data-gallery-close]');
+  document.querySelector(
+    '[data-gallery-close]'
+  );
+
 
 const galleryPrevious =
-  document.querySelector('[data-gallery-previous]');
+  document.querySelector(
+    '[data-gallery-previous]'
+  );
+
 
 const galleryNext =
-  document.querySelector('[data-gallery-next]');
+  document.querySelector(
+    '[data-gallery-next]'
+  );
 
 
 let activeCollection = null;
 let activeIndex = 0;
 
 
-/* --------------------------------
-   RESET MEDIA
--------------------------------- */
+/* =========================================================
+   RESET MAIN MEDIA
+========================================================= */
 
 function resetMainMedia() {
 
   if (galleryVideo) {
+
     galleryVideo.pause();
 
-    galleryVideo.removeAttribute('src');
+    galleryVideo.removeAttribute(
+      'src'
+    );
 
     galleryVideo.load();
 
     galleryVideo.hidden = true;
+
   }
 
 
   if (galleryImage) {
-    galleryImage.removeAttribute('src');
 
-    galleryImage.removeAttribute('alt');
+    galleryImage.removeAttribute(
+      'src'
+    );
+
+    galleryImage.removeAttribute(
+      'alt'
+    );
 
     galleryImage.hidden = true;
+
   }
 
 }
 
 
-/* --------------------------------
-   THUMBNAILS
--------------------------------- */
+/* =========================================================
+   RENDER THUMBNAILS
+========================================================= */
 
 function renderThumbnails() {
 
@@ -304,11 +518,14 @@ function renderThumbnails() {
   }
 
 
-  galleryThumbnails.replaceChildren();
+  galleryThumbnails
+    .replaceChildren();
 
 
   const hasMultipleItems =
-    activeCollection.items.length > 1;
+    activeCollection
+      .items
+      .length > 1;
 
 
   galleryThumbnails.hidden =
@@ -320,110 +537,148 @@ function renderThumbnails() {
   }
 
 
-  activeCollection.items.forEach(
-    (item, index) => {
+  activeCollection
+    .items
+    .forEach(
+      (item, index) => {
 
-      const button =
-        document.createElement('button');
-
-
-      button.type = 'button';
-
-      button.className =
-        'collection-thumbnail';
+        const button =
+          document.createElement(
+            'button'
+          );
 
 
-      button.setAttribute(
-        'aria-label',
-        `View ${item.caption}`
-      );
+        button.type =
+          'button';
 
 
-      button.classList.toggle(
-        'active',
-        index === activeIndex
-      );
+        button.className =
+          'collection-thumbnail';
 
 
-      if (item.type === 'video') {
-
-        const video =
-          document.createElement('video');
-
-
-        video.src = item.src;
-
-        video.muted = true;
-
-        video.preload = 'metadata';
-
-        video.setAttribute(
-          'aria-hidden',
-          'true'
+        button.setAttribute(
+          'aria-label',
+          `View ${item.caption}`
         );
 
 
-        button.append(video);
-
-
-        const play =
-          document.createElement('span');
-
-
-        play.className =
-          'thumbnail-play';
-
-        play.textContent = '▶';
-
-        play.setAttribute(
-          'aria-hidden',
-          'true'
+        button.classList.toggle(
+          'active',
+          index === activeIndex
         );
 
 
-        button.append(play);
+        if (
+          item.type === 'video'
+        ) {
 
-      } else {
-
-        const image =
-          document.createElement('img');
-
-
-        image.src = item.src;
-
-        image.alt = '';
-
-        image.decoding = 'async';
+          const video =
+            document.createElement(
+              'video'
+            );
 
 
-        button.append(image);
+          video.src =
+            item.src;
 
-      }
+
+          video.muted =
+            true;
 
 
-      button.addEventListener(
-        'click',
-        () => {
+          video.preload =
+            'metadata';
 
-          activeIndex = index;
 
-          renderActiveItem();
+          video.setAttribute(
+            'aria-hidden',
+            'true'
+          );
+
+
+          button.append(
+            video
+          );
+
+
+          const play =
+            document.createElement(
+              'span'
+            );
+
+
+          play.className =
+            'thumbnail-play';
+
+
+          play.textContent =
+            '▶';
+
+
+          play.setAttribute(
+            'aria-hidden',
+            'true'
+          );
+
+
+          button.append(
+            play
+          );
+
+        } else {
+
+          const image =
+            document.createElement(
+              'img'
+            );
+
+
+          image.src =
+            item.src;
+
+
+          image.alt =
+            '';
+
+
+          image.decoding =
+            'async';
+
+
+          button.append(
+            image
+          );
 
         }
-      );
 
 
-      galleryThumbnails.append(button);
+        button.addEventListener(
+          'click',
+          () => {
 
-    }
-  );
+            activeIndex =
+              index;
+
+
+            renderActiveItem();
+
+          }
+        );
+
+
+        galleryThumbnails.append(
+          button
+        );
+
+      }
+    );
 
 }
 
 
-/* --------------------------------
-   GALLERY CONTROLS
--------------------------------- */
+/* =========================================================
+   UPDATE CONTROLS
+========================================================= */
 
 function updateCollectionControls() {
 
@@ -433,32 +688,40 @@ function updateCollectionControls() {
 
 
   const hasMultipleItems =
-    activeCollection.items.length > 1;
+    activeCollection
+      .items
+      .length > 1;
 
 
   if (galleryPrevious) {
+
     galleryPrevious.hidden =
       !hasMultipleItems;
+
   }
 
 
   if (galleryNext) {
+
     galleryNext.hidden =
       !hasMultipleItems;
+
   }
 
 
-  galleryDialog?.classList.toggle(
-    'single-item',
-    !hasMultipleItems
-  );
+  galleryDialog
+    ?.classList
+    .toggle(
+      'single-item',
+      !hasMultipleItems
+    );
 
 }
 
 
-/* --------------------------------
-   ACTIVE GALLERY ITEM
--------------------------------- */
+/* =========================================================
+   RENDER ACTIVE ITEM
+========================================================= */
 
 function renderActiveItem() {
 
@@ -468,13 +731,16 @@ function renderActiveItem() {
 
 
   const item =
-    activeCollection.items[activeIndex];
+    activeCollection
+      .items[activeIndex];
 
 
   resetMainMedia();
 
 
-  if (item.type === 'video') {
+  if (
+    item.type === 'video'
+  ) {
 
     if (galleryVideo) {
 
@@ -486,12 +752,16 @@ function renderActiveItem() {
         false;
 
 
-      galleryVideo.play().catch(() => {
-        /*
-          Some browsers block autoplay.
-          The standard controls remain available.
-        */
-      });
+      galleryVideo
+        .play()
+        .catch(() => {
+
+          /*
+           * Autoplay may be blocked.
+           * Controls remain available.
+           */
+
+        });
 
     }
 
@@ -504,7 +774,8 @@ function renderActiveItem() {
 
 
       galleryImage.alt =
-        item.alt || item.caption;
+        item.alt ||
+        item.caption;
 
 
       galleryImage.hidden =
@@ -516,14 +787,18 @@ function renderActiveItem() {
 
 
   if (galleryCaption) {
+
     galleryCaption.textContent =
       item.caption;
+
   }
 
 
   if (galleryCounter) {
+
     galleryCounter.textContent =
       `${activeIndex + 1} / ${activeCollection.items.length}`;
+
   }
 
 
@@ -532,14 +807,18 @@ function renderActiveItem() {
 }
 
 
-/* --------------------------------
+/* =========================================================
    OPEN COLLECTION
--------------------------------- */
+========================================================= */
 
-function openCollection(collectionId) {
+function openCollection(
+  collectionId
+) {
 
   const collection =
-    collections[collectionId];
+    collections[
+      collectionId
+    ];
 
 
   if (
@@ -559,14 +838,18 @@ function openCollection(collectionId) {
 
 
   if (galleryTitle) {
+
     galleryTitle.textContent =
       collection.title;
+
   }
 
 
   if (galleryDescription) {
+
     galleryDescription.textContent =
       collection.description;
+
   }
 
 
@@ -579,9 +862,9 @@ function openCollection(collectionId) {
 }
 
 
-/* --------------------------------
+/* =========================================================
    CLOSE COLLECTION
--------------------------------- */
+========================================================= */
 
 function closeCollection() {
 
@@ -591,26 +874,34 @@ function closeCollection() {
   galleryDialog?.close();
 
 
-  galleryDialog?.classList.remove(
-    'single-item'
-  );
+  galleryDialog
+    ?.classList
+    .remove(
+      'single-item'
+    );
 
 
   if (galleryPrevious) {
+
     galleryPrevious.hidden =
       false;
+
   }
 
 
   if (galleryNext) {
+
     galleryNext.hidden =
       false;
+
   }
 
 
   if (galleryThumbnails) {
+
     galleryThumbnails.hidden =
       false;
+
   }
 
 
@@ -620,11 +911,13 @@ function closeCollection() {
 }
 
 
-/* --------------------------------
+/* =========================================================
    MOVE THROUGH COLLECTION
--------------------------------- */
+========================================================= */
 
-function moveCollection(direction) {
+function moveCollection(
+  direction
+) {
 
   if (!activeCollection) {
     return;
@@ -632,7 +925,9 @@ function moveCollection(direction) {
 
 
   const count =
-    activeCollection.items.length;
+    activeCollection
+      .items
+      .length;
 
 
   activeIndex =
@@ -648,126 +943,171 @@ function moveCollection(direction) {
 }
 
 
-/* --------------------------------
+/* =========================================================
    COLLECTION EVENTS
--------------------------------- */
+========================================================= */
 
 document
-  .querySelectorAll('[data-gallery-open]')
-  .forEach((button) => {
+  .querySelectorAll(
+    '[data-gallery-open]'
+  )
+  .forEach(
+    (button) => {
 
-    button.addEventListener(
-      'click',
-      () => {
+      button.addEventListener(
+        'click',
+        () => {
 
-        openCollection(
-          button.dataset.galleryOpen
-        );
+          openCollection(
+            button
+              .dataset
+              .galleryOpen
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+galleryClose
+  ?.addEventListener(
+    'click',
+    closeCollection
+  );
+
+
+galleryPrevious
+  ?.addEventListener(
+    'click',
+    () =>
+      moveCollection(-1)
+  );
+
+
+galleryNext
+  ?.addEventListener(
+    'click',
+    () =>
+      moveCollection(1)
+  );
+
+
+galleryDialog
+  ?.addEventListener(
+    'close',
+    resetMainMedia
+  );
+
+
+galleryDialog
+  ?.addEventListener(
+    'click',
+    (event) => {
+
+      if (
+        event.target ===
+        galleryDialog
+      ) {
+
+        closeCollection();
 
       }
-    );
 
-  });
-
-
-galleryClose?.addEventListener(
-  'click',
-  closeCollection
-);
-
-
-galleryPrevious?.addEventListener(
-  'click',
-  () => moveCollection(-1)
-);
-
-
-galleryNext?.addEventListener(
-  'click',
-  () => moveCollection(1)
-);
-
-
-galleryDialog?.addEventListener(
-  'close',
-  resetMainMedia
-);
-
-
-galleryDialog?.addEventListener(
-  'click',
-  (event) => {
-
-    if (event.target === galleryDialog) {
-      closeCollection();
     }
-
-  }
-);
+  );
 
 
-/* --------------------------------
+/* =========================================================
    KEYBOARD NAVIGATION
--------------------------------- */
+========================================================= */
 
 document.addEventListener(
   'keydown',
   (event) => {
 
-    if (!galleryDialog?.open) {
+    if (
+      !galleryDialog?.open
+    ) {
       return;
     }
 
 
-    if (event.key === 'ArrowLeft') {
+    if (
+      event.key ===
+      'ArrowLeft'
+    ) {
+
       moveCollection(-1);
+
     }
 
 
-    if (event.key === 'ArrowRight') {
+    if (
+      event.key ===
+      'ArrowRight'
+    ) {
+
       moveCollection(1);
+
     }
 
 
-    if (event.key === 'Escape') {
+    if (
+      event.key ===
+      'Escape'
+    ) {
+
       closeCollection();
+
     }
 
   }
 );
 
 
-/* --------------------------------
-   BROKEN IMAGE FALLBACKS
--------------------------------- */
+/* =========================================================
+   BROKEN PROJECT IMAGE FALLBACK
+========================================================= */
 
-function markBrokenImage(image) {
+function markBrokenImage(
+  image
+) {
 
   const container =
     image.closest(
-      '.project-image, .collection-preview, .portrait-frame'
+      '.project-image, .portrait-frame'
     );
 
 
-  container?.classList.add(
-    'image-missing'
-  );
+  container
+    ?.classList
+    .add(
+      'image-missing'
+    );
 
 
-  image.hidden = true;
+  image.hidden =
+    true;
 
 }
 
 
 document
   .querySelectorAll(
-    '.project-image img, .collection-preview img, .portrait-frame img'
+    '.project-image img, .portrait-frame img'
   )
-  .forEach((image) => {
+  .forEach(
+    (image) => {
 
-    image.addEventListener(
-      'error',
-      () => markBrokenImage(image)
-    );
+      image.addEventListener(
+        'error',
+        () =>
+          markBrokenImage(
+            image
+          )
+      );
 
-  });
+    }
+  );
